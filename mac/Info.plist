@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleExecutable</key><string>TeslaDive</string>
+<key>CFBundleIdentifier</key><string>local.tesladive.menu</string>
+<key>CFBundleURLTypes</key><array><dict><key>CFBundleURLSchemes</key><array><string>tesladive-fleet</string></array></dict></array>
+<key>CFBundleName</key><string>Tesla Dive</string>
+<key>CFBundleIconFile</key><string>Dive.icns</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>21</string>
+<key>CFBundleShortVersionString</key><string>0.2.18</string>
+<key>NSHumanReadableCopyright</key><string>Copyright 2026 Tesla Dive contributors. GPL-3.0-only.</string>
+<key>LSUIElement</key><true/>
+<key>SUPublicEDKey</key><string>8js9smOba5L1RQYfDKkB49jxx6SrlpmbMWb2ayWR6mw=</string>
+<key>SURequireSignedFeed</key><true/>
+<key>SUVerifyUpdateBeforeExtraction</key><true/>
+<key>SUEnableAutomaticChecks</key><true/>
+<key>SUAutomaticallyUpdate</key><true/>
+<key>SUScheduledCheckInterval</key><integer>86400</integer>
+<key>SUSendProfileInfo</key><false/>
+</dict></plist>

@@ -1,0 +1,26 @@
+Tesla Dive for Mac
+https://tesladive.ai
+
+Requires macOS 14 or later. No separate runtime or command-line setup is needed.
+
+1. Drag Tesla Dive to Applications and eject the disk image.
+2. Open Tesla Dive from Applications. Choose Use Tesla Dive Cloud.
+3. Allow screen recording. Reopen Dive if macOS asks you to.
+4. Sign in with the six-digit email code in your browser. Choose Link this
+   computer, check the account in the local window and approve with Link Mac.
+
+Open Dive in the menu bar to check status, end a session or quit.
+Remote clicks, typing and voice are optional. Only use Dive while parked.
+
+Optional computer password
+While Dive is running and idle, choose Dive > Settings. Use a unique password
+with 12–128 characters. Each new connection will ask for this password before
+screen sharing or Mac sign-in. Keep your macOS password separate.
+
+Optional voice setup
+Before connecting, choose Set Up Skydive Voice in the Dive menu. If needed,
+Dive downloads and verifies BlackHole 2ch directly from Existential Audio.
+Choose Install & Enable Voice and approve in macOS Installer. After a
+restart, reopen Dive and select Use BlackHole 2ch if needed.
+Keep speakers or headphones selected as output. Restore Previous Audio Input
+in the Dive menu returns your Mac to its earlier microphone.

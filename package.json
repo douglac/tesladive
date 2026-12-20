@@ -1,0 +1,49 @@
+{
+  "name": "tesla-dive",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "start": "\"artifacts/Tesla Dive.app/Contents/MacOS/TeslaDive\"",
+    "mac": "\"artifacts/Tesla Dive.app/Contents/MacOS/TeslaDive\" --local",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "build": "sh mac/build.sh",
+    "check:domain": "node test/domain.js",
+    "fixed": "\"artifacts/Tesla Dive.app/Contents/MacOS/TeslaDive\" --fixed",
+    "agent": "\"artifacts/Tesla Dive.app/Contents/MacOS/TeslaDive\" --agent",
+    "quick": "\"artifacts/Tesla Dive.app/Contents/MacOS/TeslaDive\" --quick",
+    "format": "prettier --write \"*.js\" \"{scripts,test,web}/**/*.js\" \"web/*.{css,html}\" package.json",
+    "format:check": "prettier --check \"*.js\" \"{scripts,test,web}/**/*.js\" \"web/*.{css,html}\" package.json",
+    "cloud": "\"artifacts/Tesla Dive.app/Contents/MacOS/TeslaDive\" --cloud",
+    "connect": "\"artifacts/Tesla Dive.app/Contents/MacOS/TeslaDive\" --connect",
+    "self-host": "\"artifacts/Tesla Dive.app/Contents/MacOS/TeslaDive\" --self-host",
+    "build:dashboard": "npm run build --prefix dashboard",
+    "server": "node mac.js --server",
+    "configure": "node scripts/init-config.js",
+    "test:server": "node --test --test-concurrency=1 test/config.test.js test/security.test.js test/tunnel.test.js test/server.test.js test/upgrade.test.js",
+    "check:source": "node scripts/check-source.js",
+    "check:bundle": "node scripts/check-source.js --bundle",
+    "check:menu": "\"artifacts/Tesla Dive.app/Contents/MacOS/TeslaDive\" --verify-local",
+    "verify": "npm run check:source && npm run format:check && npm run build && npm test --prefix dashboard && npm run check:bundle && npm run check:menu && npm test"
+  },
+  "dependencies": {
+    "@novnc/novnc": "1.7.0",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3"
+  },
+  "description": "Stream a Mac to a browser with email sign-in, voice and chat.",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/douglac/tesladive.git"
+  },
+  "homepage": "https://github.com/douglac/tesladive#readme",
+  "bugs": {
+    "url": "https://github.com/douglac/tesladive/issues"
+  }
+}

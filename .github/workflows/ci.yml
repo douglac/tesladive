@@ -1,0 +1,64 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    # Private previews only run at the maintainer's explicit request.
+    if: github.event.repository.private == false || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm ci --prefix dashboard --ignore-scripts
+      - name: Audit locked dependencies and check optional tools
+        if: matrix.node == 24
+        run: |
+          for project in . dashboard fleet vehicle-tool; do
+            npm audit --prefix "$project" --package-lock-only --ignore-scripts --audit-level=high
+          done
+          npm ci --prefix vehicle-tool --ignore-scripts
+          node --test vehicle-tool/schema.test.js test/fleet.test.js
+      - run: npm run build:dashboard
+      - run: npm test --prefix dashboard
+      - run: npm run check:source
+      - run: npm run format:check
+      - run: npm run test:server
+      - if: matrix.node == 24
+        run: sh scripts/test-container.sh
+  mac:
+    if: github.event.repository.private == false || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm ci --prefix dashboard --ignore-scripts
+      - run: npm run build:dashboard
+      - run: npm test --prefix dashboard
+      - run: npm run build
+      - run: npm run check:bundle
+      - run: npm run check:menu
+      - run: npm test

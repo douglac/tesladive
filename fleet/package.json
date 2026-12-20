@@ -1,0 +1,9 @@
+{
+  "name": "tesladive-fleet",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  },
+  "license": "GPL-3.0-only"
+}

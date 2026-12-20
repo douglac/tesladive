@@ -1,0 +1,7 @@
+# Use this only when Caddy terminates TLS directly for the client.
+dive.example.com {
+  reverse_proxy 127.0.0.1:4766 {
+    header_up CF-Connecting-IP {http.request.remote.host}
+    header_up X-Forwarded-Proto https
+  }
+}

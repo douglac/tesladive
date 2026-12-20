@@ -1,0 +1,14 @@
+**
+!LICENSE
+!*.js
+!package*.json
+!scripts/bundle.js
+!web/**
+!dashboard/app/**
+!dashboard/public/media/**
+!dashboard/style.css
+!dashboard/next.config.mjs
+!dashboard/package*.json
+**/.env*
+**/node_modules
+**/.next

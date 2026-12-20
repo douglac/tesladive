@@ -1,0 +1,5 @@
+# Use with an independently managed tunnel and a hostname you control.
+ingress:
+  - hostname: dive.example.com
+    service: http://127.0.0.1:4766
+  - service: http_status:404

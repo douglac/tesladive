@@ -1,0 +1,6 @@
+artifacts/
+node_modules/
+dashboard/.next/
+coverage/
+package-lock.json
+LICENSE

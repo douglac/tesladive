@@ -1,0 +1,625 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="pt-BR">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tesla Dive · Do Mac ao Tesla</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: dark;
+      --line: #ffffff18;
+      --blue: #a7d1ff;
+      --muted: #a3b3c9;
+    }
+    body {
+      margin: 0;
+      background: #090f19;
+      color: #f4f8ff;
+      font:
+        14px/1.45 -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        sans-serif;
+    }
+    button,
+    select {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+    button:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+    }
+    header,
+    footer,
+    .top,
+    .brand,
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header,
+    footer,
+    .top {
+      justify-content: space-between;
+    }
+    header {
+      height: 72px;
+      border-bottom: 1px solid var(--line);
+      padding: 0 32px;
+    }
+    .brand {
+      font-weight: 650;
+      font-size: 20px;
+      letter-spacing: -0.6px;
+    }
+    .brand svg {
+      width: 33px;
+    }
+    .brand span {
+      font-size: 14px;
+      font-weight: 450;
+      color: var(--muted);
+      border-left: 1px solid var(--line);
+      padding-left: 16px;
+      margin-left: 4px;
+      letter-spacing: 0;
+    }
+    .tabs {
+      display: flex;
+      padding: 4px;
+      border-radius: 12px;
+      background: #151f2e;
+    }
+    .tabs button {
+      padding: 7px 16px;
+      font-weight: 550;
+      border-radius: 9px;
+      color: #c7d5e6;
+    }
+    .tabs [aria-pressed='true'] {
+      background: #32445e;
+      color: white;
+      box-shadow: 0 2px 8px #0002;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      height: calc(100dvh - 72px);
+    }
+    nav {
+      overflow: auto;
+      border-right: 1px solid var(--line);
+      padding: 8px 16px 28px;
+      scrollbar-width: thin;
+    }
+    h2,
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 1.65px;
+      text-transform: uppercase;
+      font-weight: 650;
+      color: var(--blue);
+    }
+    h2 {
+      margin: 22px 12px 9px;
+    }
+    nav button {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      width: 100%;
+      border-radius: 9px;
+      padding: 10px 12px;
+      gap: 14px;
+      color: #bbc9dc;
+    }
+    nav small {
+      font:
+        12px ui-monospace,
+        monospace;
+      color: #8195b1;
+    }
+    nav button:hover,
+    .outline:hover {
+      background: #ffffff0c;
+    }
+    nav [aria-current='step'] {
+      background: #1e324d;
+      color: white;
+      font-weight: 600;
+    }
+    nav [aria-current='step'] small {
+      color: var(--blue);
+    }
+    article {
+      overflow: auto;
+      padding: clamp(20px, 3.4vw, 54px);
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(ellipse at 60% 42%, #1a2a42, transparent 72%);
+    }
+    .wrap {
+      width: min(100%, 1100px);
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    h1 {
+      font-size: clamp(26px, 3vw, 42px);
+      letter-spacing: -0.04em;
+      margin: 6px 0;
+      font-weight: 620;
+      line-height: 1.14;
+    }
+    p {
+      margin: 0;
+      font-size: 16px;
+      color: #c3d1e4;
+      max-width: 77ch;
+    }
+    #count {
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+    figure {
+      position: relative;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      border: 1px solid #ffffff20;
+      background: radial-gradient(ellipse at top, #38526e, #172639 74%);
+      padding: 26px;
+      min-height: 310px;
+    }
+    #zoom {
+      cursor: zoom-in;
+      display: grid;
+      place-items: center;
+      max-width: 100%;
+    }
+    #shot {
+      display: block;
+      max-width: 100%;
+      max-height: clamp(285px, calc(100dvh - 390px), 620px);
+      border-radius: 12px;
+      box-shadow:
+        0 20px 44px #02091470,
+        0 0 0 1px #ffffff15;
+    }
+    #shot.widget {
+      box-shadow: none;
+      max-height: min(400px, 48vh);
+    }
+    #expand {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: #0b1728de;
+      color: white;
+      border: 1px solid #ffffff40;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 22px;
+    }
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    #source {
+      max-width: 58ch;
+    }
+    .controls button,
+    dialog button {
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .outline {
+      border: 1px solid var(--line);
+      color: white;
+    }
+    #next,
+    dialog button {
+      background: white;
+      color: #0a1528;
+    }
+    button:disabled {
+      opacity: 0.36;
+      cursor: default;
+    }
+    dialog {
+      background: none;
+      border: none;
+      max-width: 100vw;
+      max-height: 100dvh;
+      padding: 0;
+      overflow: auto;
+    }
+    dialog::backdrop {
+      background: #030912f5;
+    }
+    dialog img {
+      display: block;
+      max-width: 98vw;
+      max-height: 92dvh;
+    }
+    dialog button {
+      position: fixed;
+      top: 12px;
+      right: 16px;
+    }
+    select {
+      display: none;
+    }
+    @media (max-width: 850px) {
+      dialog img {
+        max-width: none;
+        max-height: none;
+      }
+      dialog {
+        max-width: 100vw;
+      }
+      dialog button {
+        z-index: 1;
+      }
+      header {
+        height: auto;
+        padding: 15px;
+        flex-wrap: wrap;
+      }
+      .brand span,
+      nav {
+        display: none;
+      }
+      .tabs button {
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+      main {
+        display: block;
+        height: auto;
+      }
+      select {
+        display: block;
+        margin: 15px auto 0;
+        width: 92%;
+        background: #172639;
+        border-radius: 9px;
+        padding: 10px;
+      }
+      article {
+        padding: 22px 4%;
+      }
+      figure {
+        min-height: 0;
+        padding: 10px;
+      }
+      #shot {
+        max-height: 55vh;
+      }
+      footer {
+        align-items: stretch;
+        flex-direction: column;
+      }
+      .controls {
+        justify-content: space-between;
+      }
+      #expand {
+        width: 30px;
+        height: 30px;
+      }
+      p {
+        font-size: 15px;
+      }
+    }
+  </style>
+  <header>
+    <div class="brand"><!--mark-->Tesla Dive <span>Do Mac ao Tesla</span></div>
+    <div class="tabs">
+      <button id="flow">Onboarding</button><button id="other">Outros estados</button>
+    </div>
+  </header>
+  <main>
+    <nav aria-label="Etapas"></nav>
+    <select aria-label="Escolher etapa"></select>
+    <article>
+      <div class="wrap">
+        <div aria-live="polite">
+          <div class="top"><span class="kicker" id="where"></span><span id="count"></span></div>
+          <h1></h1>
+          <p id="detail"></p>
+        </div>
+        <figure>
+          <button id="zoom" aria-label="Ampliar captura"><img id="shot" alt="" /></button
+          ><button id="expand" aria-label="Ampliar">⤢</button>
+        </figure>
+        <footer>
+          <span id="source"></span>
+          <div class="controls">
+            <button id="prev" class="outline">← Voltar</button><button id="next"></button>
+          </div>
+        </footer>
+      </div>
+    </article>
+  </main>
+  <dialog><button id="close">Fechar ×</button><img alt="" /></dialog>
+  <script>
+    const steps = [
+      [
+        'Instalação',
+        'Instalar o app',
+        'Mac',
+        'Arraste o Tesla Dive do DMG para Aplicativos. Ejete o disco e abra o app pela pasta Aplicativos. Tudo já vem incluído.',
+        '@@install@@',
+      ],
+      [
+        'Instalação',
+        'Escolher a nuvem',
+        'Mac',
+        'Clique em Use Tesla Dive Cloud. Se você usa um servidor próprio, escolha Connect to My Server no menu Dive.',
+        '@@welcome@@',
+      ],
+      [
+        'Instalação',
+        'Iniciar o serviço',
+        'Mac',
+        'Aguarde o serviço local responder. O Dive avança automaticamente.',
+        '@@starting@@',
+      ],
+      [
+        'Permissões',
+        'Gravação de tela',
+        'Mac',
+        'Clique em Open Screen Recording Settings. Essa permissão permite mostrar a tela do Mac durante a sessão.',
+        '@@permission@@',
+      ],
+      [
+        'Permissões',
+        'Arrastar o ícone',
+        'Widget',
+        'Nos Ajustes, arraste o ícone para a lista de gravação de tela e ative o Tesla Dive. Se já estiver na lista, basta ativar. Reabra o app se o macOS pedir.',
+        '@@widget-screen@@',
+      ],
+      [
+        'Pareamento',
+        'Vincular o Mac',
+        'Mac',
+        'Clique em Sign In and Link This Mac para abrir o navegador neste computador. Se ele já estiver vinculado, avance para Mac pronto.',
+        '@@link@@',
+      ],
+      [
+        'Pareamento',
+        'Informar o e-mail',
+        'Navegador',
+        'Digite o e-mail que você também vai usar no Tesla e clique em Send code.',
+        '@@email@@',
+      ],
+      [
+        'Pareamento',
+        'Verificar o código',
+        'Navegador',
+        'Digite os seis dígitos recebidos por e-mail e clique em Sign in. No teste, o código ficou apenas na memória.',
+        '@@otp@@',
+      ],
+      [
+        'Pareamento',
+        'Adicionar computador',
+        'Navegador',
+        'Clique em Link this computer. Permita a janela pop-up para continuar no próprio Mac.',
+        '@@dashboard@@',
+      ],
+      [
+        'Pareamento',
+        'Aprovar localmente',
+        'Janela local',
+        'Confira a conta em /link-computer, dê um nome ao Mac e clique em Link Mac. Só aprove se reconhecer o e-mail.',
+        '@@approval@@',
+      ],
+      [
+        'Pareamento',
+        'Mac pronto',
+        'Mac',
+        'O Dive confirma o vínculo e a permissão de tela. Mantenha o app em execução. Os controles e a voz são opcionais.',
+        '@@ready@@',
+      ],
+      [
+        'Pareamento',
+        'Controles opcionais',
+        'Widget',
+        'Para clicar e digitar remotamente, abra Open Accessibility Settings, arraste o ícone e ative o app. Habilite os controles desejados no menu Dive.',
+        '@@widget-accessibility@@',
+      ],
+      [
+        'Voz opcional',
+        'Instalar o driver',
+        'Mac',
+        'Antes da sessão, escolha Set Up Skydive Voice. Se faltar o BlackHole 2ch, o Dive baixa e verifica o pacote oficial. Clique em Install & Enable Voice e confirme no Instalador do macOS. Pode ser necessário reiniciar o Mac.',
+        '@@voice@@',
+      ],
+      [
+        'Voz opcional',
+        'Ativar o microfone',
+        'Mac',
+        'Se o driver já estiver disponível, escolha Use BlackHole 2ch. Deixe os alto-falantes como saída. Para voltar à entrada anterior, use o menu Dive.',
+        '@@voiceReady@@',
+      ],
+      [
+        'Sessão',
+        'Escolher o Mac',
+        'Tesla',
+        'Com o carro estacionado, acesse no navegador o endereço exibido pelo Dive. Entre com o mesmo e-mail e toque em Connect ao lado do Mac disponível.',
+        '@@car@@',
+      ],
+      [
+        'Sessão',
+        'Conectar',
+        'Mac',
+        'O Mac recebeu o pedido de conexão. Você pode interromper a tentativa com End Session.',
+        '@@connecting@@',
+      ],
+      [
+        'Sessão',
+        'Compartilhar a tela',
+        'Mac',
+        'O app indica que a sessão está ativa. Para encerrá-la no Mac, use End Session na janela ou no menu Dive.',
+        '@@sharing@@',
+      ],
+      [
+        'Sessão',
+        'Usar no Tesla',
+        'Tesla',
+        'A barra inferior reúne os controles da sessão. A imagem geométrica é o vídeo de teste do app. Toque no telefone vermelho para encerrar.',
+        '@@stream@@',
+      ],
+      [
+        'Sessão',
+        'Encerrar',
+        'Tesla',
+        'Session ended confirma o fim da transmissão. Volte à lista com Back to start ou saia da conta com Sign out.',
+        '@@end@@',
+      ],
+    ]
+    const states = [
+      [
+        'Inicialização',
+        'Falha ao iniciar',
+        'Mac',
+        'Reinstale o Tesla Dive pela imagem de disco. Se outro Dive estiver rodando, confira se está usando a porta local.',
+        '@@failed@@',
+      ],
+      [
+        'Inicialização',
+        'Serviço indisponível',
+        'Mac',
+        'O serviço local ainda não respondeu. Clique em Check Again para consultar o estado novamente.',
+        '@@unavailable@@',
+      ],
+      [
+        'Servidor',
+        'Servidor diferente',
+        'Mac',
+        'Reabra o Dive com o servidor original. Para mudar de servidor, desvincule primeiro o Mac pelo menu Dive.',
+        '@@wrongServer@@',
+      ],
+      [
+        'Servidor',
+        'E-mail pendente',
+        'Mac',
+        'Em servidor próprio, configure o envio de e-mails antes de solicitar um código.',
+        '@@mail@@',
+      ],
+      [
+        'Conexão',
+        'Reconexão',
+        'Mac',
+        'O vínculo continua salvo. Confira a rede enquanto o app tenta reconectar.',
+        '@@reconnecting@@',
+      ],
+      [
+        'Conexão',
+        'Mac bloqueado',
+        'Mac',
+        'Desbloqueie o Mac localmente e volte à sessão.',
+        '@@locked@@',
+      ],
+      [
+        'Conexão',
+        'Login remoto',
+        'Mac',
+        'Este estado só aparece no fluxo opcional de desbloqueio remoto. Use End Session para interromper.',
+        '@@unlocking@@',
+      ],
+    ]
+    const $ = (s) => document.querySelector(s)
+    const pad = (n) => String(n).padStart(2, '0')
+    let list, index
+    function go(i, group = list) {
+      location.hash = (group === steps ? 'etapa-' : 'estado-') + (i + 1)
+    }
+    function render() {
+      const match = location.hash.match(/^#(etapa|estado)-(\d+)$/)
+      const group = match?.[1] === 'estado' ? states : steps
+      index = Math.min(group.length - 1, Math.max(0, Number(match?.[2] || 1) - 1))
+      if (group !== list) {
+        list = group
+        $('nav').replaceChildren()
+        $('select').replaceChildren()
+        $('#flow').setAttribute('aria-pressed', list === steps)
+        $('#other').setAttribute('aria-pressed', list === states)
+        list.forEach(([section, title], i) => {
+          if (section !== list[i - 1]?.[0]) {
+            const heading = document.createElement('h2')
+            heading.textContent = section
+            $('nav').append(heading)
+          }
+          const b = document.createElement('button')
+          const number = document.createElement('small')
+          number.textContent = pad(i + 1)
+          b.append(number, title)
+          b.onclick = () => go(i)
+          $('nav').append(b)
+          $('select').add(new Option(pad(i + 1) + ' · ' + title, i))
+        })
+      }
+      const [section, title, place, detail, src] = list[index]
+      $('#where').textContent = section + '  /  ' + place
+      $('h1').textContent = title
+      $('#detail').textContent = detail
+      $('#count').textContent = pad(index + 1) + ' / ' + pad(list.length)
+      $('#shot').src = src
+      $('#shot').alt = title + ' · ' + place
+      $('#shot').classList.toggle('widget', place === 'Widget')
+      $('#source').textContent =
+        place === 'Mac' || place === 'Widget'
+          ? 'Interface SwiftUI do app com dados de teste, renderizada fora da tela.'
+          : place === 'Tesla'
+            ? 'Captura do navegador local em modo de toque. Sem carro conectado.'
+            : 'Captura do fluxo local de teste. Nenhum e-mail foi enviado.'
+      $('#prev').disabled = index === 0
+      $('#next').textContent = index === list.length - 1 ? 'Voltar ao início ↺' : 'Próxima →'
+      $('select').value = index
+      document.querySelectorAll('nav button').forEach((b, i) => {
+        if (i === index) {
+          b.setAttribute('aria-current', 'step')
+          const nav = $('nav')
+          const y = b.getBoundingClientRect().top - nav.getBoundingClientRect().top
+          if (y < 0 || y + b.offsetHeight > nav.clientHeight)
+            nav.scrollTop += y - nav.clientHeight / 2
+        } else b.removeAttribute('aria-current')
+      })
+    }
+    $('#flow').onclick = () => go(0, steps)
+    $('#other').onclick = () => go(0, states)
+    $('select').onchange = (e) => go(+e.target.value)
+    $('#prev').onclick = () => go(index - 1)
+    $('#next').onclick = () => (index === list.length - 1 ? go(0, steps) : go(index + 1))
+    $('#zoom').onclick = $('#expand').onclick = () => {
+      $('dialog img').src = $('#shot').src
+      $('dialog img').alt = $('#shot').alt
+      $('dialog').showModal()
+    }
+    $('dialog').onclick = () => $('dialog').close()
+    onkeydown = (e) => {
+      if ($('dialog').open || e.target.tagName === 'SELECT' || e.altKey || e.metaKey) return
+      if (e.key === 'ArrowLeft' && index > 0) go(index - 1)
+      if (e.key === 'ArrowRight' && index < list.length - 1) go(index + 1)
+    }
+    onhashchange = render
+    render()
+  </script>
+</html>

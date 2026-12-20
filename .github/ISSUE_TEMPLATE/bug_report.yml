@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a reproducible problem with the app or browser viewer.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Follow SECURITY.md privately for security concerns. Use a synthetic account. Simulate vehicle actions. Omit VINs, location, pairing links and invitation URLs. Never include email addresses, one-time codes, keys, device identifiers, private URLs, raw logs or screenshots of a real desktop.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      options:
+        - Mac app or installer
+        - Dashboard or hub
+        - Viewer and remote input
+        - My Cars or vehicle tool (simulated only)
+        - Documentation or build
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Connection mode
+      options:
+        - Tesla Dive Cloud
+        - Self-hosted on a Mac
+        - Self-hosted on a separate server
+        - Local test
+        - Offline or not applicable
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Commit, macOS version, browser and vehicle firmware if applicable
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps using synthetic data
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest a change to the Mac app, viewer or self-hosted service.
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What would you like to do?
+      description: Explain the workflow without including private data.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would success look like?
+    validations:
+      required: true
+  - type: textarea
+    id: permissions
+    attributes:
+      label: Permissions or privacy considerations
+      description: What can a viewer see or control? How would the owner stop access? Omit personal and vehicle data.
